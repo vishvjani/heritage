@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
+import { assetUrl } from '../utils/assetUrl';
 import {
   getSandstoneTexture,
   getJaliAlphaTexture,
@@ -671,7 +672,7 @@ export function ArchPhotoPortal({
   width = 3.8,
   height = 4.8
 }) {
-  const tex = useTexture(imageUrl);
+  const tex = useTexture(assetUrl(imageUrl));
   useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
   }, [tex]);
@@ -709,7 +710,7 @@ export function PhotoPortalGate({
   openStart = 0.62,
   openEnd = 0.80
 }) {
-  const tex = useTexture(imageUrl);
+  const tex = useTexture(assetUrl(imageUrl));
   const matRef = useRef();
   const meshRef = useRef();
 

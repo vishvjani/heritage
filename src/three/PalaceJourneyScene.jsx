@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html, Sparkles, Stars, useTexture } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
+import { assetUrl } from '../utils/assetUrl';
 import {
   ArchPhotoPortal,
   BrassDiyaSconce,
@@ -36,7 +37,7 @@ const _nightBg = new THREE.Color('#07040e');
 const _tmpCol = new THREE.Color();
 
 function SkyBackdrop({ progressRef }) {
-  const pano = useTexture('/assets/pano_hawa.jpg');
+  const pano = useTexture(assetUrl('/assets/pano_hawa.jpg'));
   const matRef = useRef();
 
   useMemo(() => {

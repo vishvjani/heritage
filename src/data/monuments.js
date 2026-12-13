@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const JOURNEY_STAGES = [
   {
     id: 'hero',
@@ -101,7 +103,7 @@ export const MAIN_WELCOME = {
   english: 'Khamma Ghani Hukum — The Royal Guard welcomes you into the Sandstone Palace.'
 };
 
-export const MONUMENTS = [
+const RAW_MONUMENTS = [
   {
     id: 'hawa',
     name: 'Hawa Mahal',
@@ -426,3 +428,10 @@ export const MONUMENTS = [
     ]
   }
 ];
+
+export const MONUMENTS = RAW_MONUMENTS.map((m) => ({
+  ...m,
+  cardImage: assetUrl(m.cardImage),
+  gallery: m.gallery.map(assetUrl),
+  preloadTextures: m.preloadTextures.map(assetUrl)
+}));

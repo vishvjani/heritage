@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Sparkles, Stars, useTexture } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
+import { assetUrl } from '../utils/assetUrl';
 import {
   ArchPhotoPortal,
   BrassDiyaSconce,
@@ -76,7 +77,7 @@ function updateCameraAlongCurve(camera, size, smoothRef, progressRef, posCurve, 
 }
 
 function PanoSphere({ url, opacity = 1, position = [0, 0, 0], radius = 140, rotY = -Math.PI / 2 }) {
-  const tex = useTexture(url);
+  const tex = useTexture(assetUrl(url));
   useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
   }, [tex]);
