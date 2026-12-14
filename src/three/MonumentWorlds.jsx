@@ -810,9 +810,10 @@ const MonumentWorldScene = React.memo(function MonumentWorldScene({
   eraMode = 'royal',
   onTelemetry
 }) {
+  const { size } = useThree();
   return (
     <>
-      <Sparkles count={75} scale={[24, 10, 50]} position={[0, 4, -20]} size={1.9} speed={0.2} opacity={0.38} color="#ffd78c" />
+      <Sparkles count={size.width < 760 ? 35 : 75} scale={[24, 10, 50]} position={[0, 4, -20]} size={1.9} speed={0.2} opacity={0.38} color="#ffd78c" />
       {monumentId === 'hawa' && <HawaWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
       {monumentId === 'amber' && <AmberWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
       {monumentId === 'city' && <CityWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
@@ -833,10 +834,12 @@ const MonumentWorldScene = React.memo(function MonumentWorldScene({
         utsavMood={utsavMood}
         onTelemetry={onTelemetry}
       />
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
-        <Vignette eskil={false} offset={0.22} darkness={0.55} />
-      </EffectComposer>
+      {size.width >= 760 && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
+          <Vignette eskil={false} offset={0.22} darkness={0.55} />
+        </EffectComposer>
+      )}
     </>
   );
 });

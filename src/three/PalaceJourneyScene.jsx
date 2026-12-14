@@ -499,10 +499,12 @@ const PalaceJourneyScene = React.memo(function PalaceJourneyScene({
         onTelemetry={onTelemetry}
       />
 
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
-        <Vignette eskil={false} offset={0.22} darkness={0.58} />
-      </EffectComposer>
+      {size.width >= 760 && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
+          <Vignette eskil={false} offset={0.22} darkness={0.58} />
+        </EffectComposer>
+      )}
     </>
   );
 });

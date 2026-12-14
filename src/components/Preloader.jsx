@@ -5,7 +5,7 @@ export default function Preloader({ ready }) {
 
   useEffect(() => {
     if (!ready) return;
-    const t = setTimeout(() => setGone(true), 950);
+    const t = setTimeout(() => setGone(true), 380);
     return () => clearTimeout(t);
   }, [ready]);
 

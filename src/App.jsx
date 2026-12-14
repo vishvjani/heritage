@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import Lenis from 'lenis';
@@ -12,13 +12,14 @@ import {
   X
 } from 'lucide-react';
 import PalaceJourneyScene from './three/PalaceJourneyScene';
-import MonumentModal from './components/MonumentModal';
 import Preloader from './components/Preloader';
 import CanvasErrorBoundary from './components/CanvasErrorBoundary';
 import SpatialDock from './components/SpatialDock';
 import RajasthaniAudioPlayer from './components/RajasthaniAudioPlayer';
 import { JOURNEY_STAGES, MAIN_WELCOME, MONUMENTS } from './data/monuments';
 import { RAJASTHANI_TRACKS, RAJASTHAN_KHASIYAT } from './data/rajasthanCulture';
+
+const MonumentModal = lazy(() => import('./components/MonumentModal'));
 
 export default function App() {
   const journeyRef = useRef(null);
@@ -50,6 +51,7 @@ export default function App() {
   const [playTriggerCount, setPlayTriggerCount] = useState(0);
   const [audioStatus, setAudioStatus] = useState({ playing: false, track: null });
   const audioApiRef = useRef(null);
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 760;
 
   // Initialize Lenis smooth scroll & sync with 3D progress
   useEffect(() => {
@@ -94,7 +96,7 @@ export default function App() {
     window.addEventListener('resize', onResize);
 
     // Fallback ready trigger in case Suspense resolves immediately
-    const t = setTimeout(() => setReady(true), 600);
+    const t = setTimeout(() => setReady(true), 250);
 
     return () => {
       clearTimeout(t);
@@ -191,11 +193,11 @@ export default function App() {
       <div className="canvas-backdrop" aria-hidden="true">
         <CanvasErrorBoundary>
           <Canvas
-            shadows
+            shadows={!isMobileViewport}
             frameloop={activeMonument ? 'never' : 'always'}
-            dpr={[1, 1.25]}
+            dpr={isMobileViewport ? 1 : [1, 1.25]}
             camera={{ fov: 50, near: 0.3, far: 500 }}
-            gl={{ antialias: true, powerPreference: 'high-performance' }}
+            gl={{ antialias: !isMobileViewport, powerPreference: 'high-performance' }}
             onCreated={() => setReady(true)}
           >
             <Suspense fallback={null}>
@@ -554,16 +556,18 @@ export default function App() {
         </section>
       </main>
 
-      {/* Dedicated Interactive 3D Monument Modal */}
+      {/* Dedicated Interactive 3D Monument Modal (lazy-loaded for fast initial page latency) */}
       {activeMonument && (
-        <MonumentModal
-          monumentId={activeMonument}
-          onClose={() => setActiveMonument(null)}
-          onSwitch={(id) => setActiveMonument(id)}
-          audioStatus={audioStatus}
-          onToggleMusic={() => audioApiRef.current?.togglePlay()}
-          onNextTrack={() => audioApiRef.current?.nextTrack()}
-        />
+        <Suspense fallback={null}>
+          <MonumentModal
+            monumentId={activeMonument}
+            onClose={() => setActiveMonument(null)}
+            onSwitch={(id) => setActiveMonument(id)}
+            audioStatus={audioStatus}
+            onToggleMusic={() => audioApiRef.current?.togglePlay()}
+            onNextTrack={() => audioApiRef.current?.nextTrack()}
+          />
+        </Suspense>
       )}
     </div>
   );

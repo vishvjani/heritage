@@ -164,7 +164,7 @@ export default function RajasthaniAudioPlayer({ stageIdx = 0, playTriggerCount =
 
   return (
     <>
-      <audio ref={audioRef} loop preload="auto" src={assetUrl(track.url)} />
+      <audio ref={audioRef} loop preload="none" src={assetUrl(track.url)} />
 
       <div className="rajasthan-audio-bar" role="region" aria-label="Rajasthani Folk Music & Swagat">
         <button

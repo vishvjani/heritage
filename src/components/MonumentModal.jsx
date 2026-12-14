@@ -48,6 +48,7 @@ export default function MonumentModal({
   const [utsavMood, setUtsavMood] = useState('auto');
   const [eraMode, setEraMode] = useState('royal');
   const [depthZ, setDepthZ] = useState(0);
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 760;
 
   // Dedicated Lenis smooth-scroll instance for zero-lag inertia inside the 3D monument
   useEffect(() => {
@@ -213,10 +214,10 @@ export default function MonumentModal({
       <div className="modal-canvas-wrap">
         <CanvasErrorBoundary>
           <Canvas
-            shadows
-            dpr={[1, 1.25]}
+            shadows={!isMobileViewport}
+            dpr={isMobileViewport ? 1 : [1, 1.25]}
             camera={{ fov: 50, near: 0.2, far: 400 }}
-            gl={{ antialias: true, powerPreference: 'high-performance' }}
+            gl={{ antialias: !isMobileViewport, powerPreference: 'high-performance' }}
           >
             <Suspense fallback={null}>
               <MonumentWorldScene

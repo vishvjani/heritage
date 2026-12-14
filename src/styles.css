@@ -49,7 +49,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  transition: opacity 0.85s ease, visibility 0.85s ease;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
 }
 
 .preloader.is-ready {
@@ -1667,53 +1667,53 @@ button {
   }
 
   .brand-mark {
-    font-size: 17px;
-    letter-spacing: 0.22em;
+    font-size: 15px;
+    letter-spacing: 0.16em;
   }
 
   .hero-kicker {
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    line-height: 1.5;
-    margin-bottom: 6px;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    margin-bottom: 4px;
   }
 
   .hero-content h1 {
-    font-size: clamp(34px, 10vw, 48px);
-    letter-spacing: 0.14em;
-    padding-left: 0.14em;
+    font-size: 32px;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
   }
 
   .hero-subtitle {
-    font-size: 10.5px;
-    letter-spacing: 0.26em;
-    padding-left: 0.26em;
-    margin: 8px 0;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
+    margin: 5px 0 6px;
   }
 
   .hero-quote {
-    font-size: 14px;
-    line-height: 1.45;
-    margin: 0 auto 20px;
+    font-size: 12.5px;
+    line-height: 1.38;
+    margin: 0 auto 14px;
   }
 
   .btn-gold,
   .btn-outline {
-    padding: 11px 18px;
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
+    padding: 9px 14px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 
   .scroll-cue {
-    bottom: 16px;
-    font-size: 8.5px;
-    letter-spacing: 0.18em;
+    bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
   }
 
   .eyebrow {
-    font-size: 8.5px;
-    letter-spacing: 0.16em;
-    margin-bottom: 5px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    margin-bottom: 3px;
   }
 
   .heritage-section {
@@ -1799,21 +1799,21 @@ button {
   }
 
   .stage-hud {
-    left: 12px;
-    right: 12px;
-    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    bottom: calc(116px + env(safe-area-inset-bottom, 0px));
   }
 
   .modal-caption {
-    left: 12px;
-    right: 34px;
-    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 28px;
+    bottom: calc(122px + env(safe-area-inset-bottom, 0px));
   }
 
   .caption-card {
-    padding: 10px 12px;
+    padding: 8px 10px;
     max-width: 100%;
-    max-height: 28dvh;
+    max-height: 22dvh;
     overflow-y: auto;
     overflow-x: hidden;
     pointer-events: auto;
@@ -1821,49 +1821,61 @@ button {
 
   .caption-card h2,
   .caption-card h3 {
-    font-size: 15px;
-    margin-bottom: 4px;
+    font-size: 13.5px;
+    margin-bottom: 3px;
   }
 
   .caption-card p {
-    font-size: 13px;
-    line-height: 1.38;
+    font-size: 11.5px;
+    line-height: 1.35;
   }
 
   .importance-box {
-    margin-top: 7px;
-    padding-top: 7px;
+    margin-top: 5px;
+    padding-top: 5px;
   }
 
   .importance-box span {
-    font-size: 8px;
-    letter-spacing: 0.16em;
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
   }
 
   .importance-box p {
-    font-size: 11.5px;
-    line-height: 1.4;
+    font-size: 10.5px;
+    line-height: 1.34;
   }
 
   .spec-chip {
-    font-size: 8px;
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    margin-top: 6px;
+  }
+
+  .modal-topbar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 10px;
+    gap: 6px;
+  }
+
+  .glass-btn {
+    padding: 7px 10px;
+    font-size: 8.5px;
     letter-spacing: 0.1em;
-    padding: 3px 8px;
-    margin-top: 8px;
+    gap: 5px;
   }
 
   .modal-intro h2 {
-    font-size: clamp(28px, 8.2vw, 40px);
-    letter-spacing: 0.1em;
+    font-size: 26px;
+    letter-spacing: 0.08em;
   }
 
   .modal-intro p {
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .modal-sipahi-card {
-    margin-top: 14px;
-    padding: 11px 14px;
+    margin-top: 10px;
+    padding: 9px 12px;
   }
 
   .quick-links {
@@ -1894,68 +1906,68 @@ button {
   }
 
   .spatial-dock {
-    bottom: calc(34px + env(safe-area-inset-bottom, 0px));
-    padding: 5px 7px;
-    gap: 4px 6px;
-    max-width: calc(100vw - 16px);
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 6px;
+    gap: 3px 5px;
+    max-width: calc(100vw - 14px);
   }
 
   .dock-pill {
-    padding: 3px 6px;
-    font-size: 8px;
-    letter-spacing: 0.06em;
+    padding: 3px 5px;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
   }
 
   .dock-tag {
-    font-size: 7.5px;
-    letter-spacing: 0.08em;
-    margin-right: 2px;
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    margin-right: 1px;
   }
 
   .dock-solar input[type='range'] {
-    width: 56px;
+    width: 52px;
   }
 
   .finale-callout {
-    max-width: 140px;
+    max-width: 130px;
     white-space: normal;
-    font-size: 8px;
-    padding: 4px 7px;
-    line-height: 1.3;
+    font-size: 7.5px;
+    padding: 3px 6px;
+    line-height: 1.25;
   }
 
   .jantar-live-hud {
-    min-width: 170px;
-    padding: 8px 10px;
+    min-width: 155px;
+    padding: 7px 9px;
   }
 
   .jantar-live-hud strong {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .sipahi-welcome,
   .guard-toast {
-    top: 66px;
-    left: 12px;
-    right: 12px;
+    top: 60px;
+    left: 10px;
+    right: 10px;
     max-width: none;
-    padding: 10px 13px;
+    padding: 7px 10px;
   }
 
   .sipahi-badge {
-    font-size: 8px;
-    letter-spacing: 0.14em;
-    margin-bottom: 4px;
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+    margin-bottom: 2px;
   }
 
   .sipahi-hindi {
-    font-size: 13.5px;
-    line-height: 1.38;
+    font-size: 12px;
+    line-height: 1.32;
   }
 
   .sipahi-eng {
-    font-size: 11.5px;
-    line-height: 1.35;
+    font-size: 10.5px;
+    line-height: 1.3;
   }
 
   .mobile-drawer-links button {
