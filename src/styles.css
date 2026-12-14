@@ -2424,6 +2424,57 @@ button {
   color: var(--gold);
 }
 
+@media (max-width: 760px) {
+  .khasiyat-header h3 {
+    font-size: 20px;
+  }
+
+  .khasiyat-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .khasiyat-card {
+    padding: 16px;
+  }
+
+  .khasiyat-card h4 {
+    font-size: 16.5px;
+  }
+
+  .khasiyat-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .khasiyat-item-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .swagat-drawer {
+    top: 64px;
+    left: 10px;
+    right: 10px;
+    bottom: 14px;
+    width: auto;
+    padding: 14px;
+  }
+
+  .swagat-drawer-head h4 {
+    font-size: 16px;
+  }
+
+  .jantar-live-hud {
+    min-width: 170px;
+    padding: 8px 10px;
+  }
+
+  .jantar-live-hud strong {
+    font-size: 13.5px;
+  }
+}
+
 @media (max-height: 580px) {
   .scroll-cue {
     display: none;
