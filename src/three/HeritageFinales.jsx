@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Chhatri } from './RajputKit';
+import { SamratYantraMonument, computeJantarSolar } from './JantarYantras';
 import { getGlowTexture, getMarbleFloorTexture, getSandstoneTexture } from './textures';
 
 const _fPos = new THREE.Vector3();
@@ -586,6 +587,113 @@ export function JalCutawayFinale({ progressRef, eraMode = 'royal', position = [0
           { pos: [0, 4.5, 0], label: 'Chameli Bagh (1 Visible Floor)' },
           { pos: [4.6, 3.0, 0], label: 'Man Sagar Waterline Cutaway' },
           { pos: [-3.6, 0.6, 2.2], label: '4 Submerged Storeys (Thermal Sink)' }
+        ]}
+      />
+    </group>
+  );
+}
+
+/* ============================================================================
+   5. JANTAR MANTAR FINALE — 26.91° Samrat Sundial, Celestial Orrery & Live Jaipur Time
+   ============================================================================ */
+export function JantarSamratFinale({
+  progressRef,
+  eraMode = 'royal',
+  solarTime = null,
+  utsavMood = 'auto',
+  position = [0, 0, -76]
+}) {
+  const eclipticRef = useRef();
+  const equatorialRef = useRef();
+  const [showHud, setShowHud] = useState(false);
+
+  const solar = useMemo(() => computeJantarSolar(solarTime, utsavMood), [solarTime, utsavMood]);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    const p = progressRef.current;
+    const visible = p > 0.78;
+    if (visible !== showHud) setShowHud(visible);
+
+    if (equatorialRef.current) {
+      equatorialRef.current.rotation.z = t * 0.14;
+    }
+    if (eclipticRef.current) {
+      eclipticRef.current.rotation.y = -t * 0.2;
+    }
+  });
+
+  // Normalized solar ray vector pointing from sun onto the gnomon apex
+  const sunVec = useMemo(() => {
+    const v = new THREE.Vector3(...solar.sunPos).normalize().multiplyScalar(8.5);
+    return v;
+  }, [solar.sunPos]);
+
+  return (
+    <group position={position}>
+      <EraMorphShell eraMode={eraMode}>
+        {/* Precision Marble Compass Astrolabe Base */}
+        <mesh position={[0, 0.12, 0]} receiveShadow>
+          <cylinderGeometry args={[6.8, 7.2, 0.24, 40]} />
+          <meshStandardMaterial color="#1d1222" roughness={0.38} metalness={0.35} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.26, 0]}>
+          <ringGeometry args={[6.2, 6.55, 48]} />
+          <meshBasicMaterial color="#e0b868" side={THREE.DoubleSide} />
+        </mesh>
+
+        {/* Scale Vrihat Samrat Yantra Model */}
+        <SamratYantraMonument
+          position={[0, 0.24, 0]}
+          scale={0.62}
+          solarTime={solarTime}
+          utsavMood={utsavMood}
+        />
+
+        {/* Rotating Celestial Coordinate Rings (Equatorial + Ecliptic 23.44° Tilt) */}
+        <group position={[0, 3.2, 0]}>
+          <group ref={equatorialRef} rotation={[0.47, 0, 0]}>
+            <mesh>
+              <torusGeometry args={[5.4, 0.055, 8, 48]} />
+              <meshStandardMaterial color="#e0b868" metalness={0.88} roughness={0.22} />
+            </mesh>
+          </group>
+          <group ref={eclipticRef} rotation={[0.47 + 0.409, 0.2, 0]}>
+            <mesh>
+              <torusGeometry args={[4.8, 0.045, 8, 44]} />
+              <meshStandardMaterial color="#47e6d6" emissive="#2fb8aa" emissiveIntensity={0.35} metalness={0.75} roughness={0.25} />
+            </mesh>
+          </group>
+        </group>
+
+        {/* Live Solar Vector Orb & Golden Alignment Beam */}
+        <mesh position={[sunVec.x, Math.max(2.2, sunVec.y), sunVec.z]}>
+          <sphereGeometry args={[0.38, 16, 16]} />
+          <meshBasicMaterial color="#ffd97d" />
+        </mesh>
+      </EraMorphShell>
+
+      {showHud && (
+        <Html position={[-4.6, 5.4, 0]} center distanceFactor={16} zIndexRange={[10, 0]}>
+          <div className="jantar-live-hud">
+            <span className="eyebrow">LIVE JAIPUR SOLAR TELEMETRY</span>
+            <strong>{solar.formattedTime}</strong>
+            <div className="jantar-hud-row">
+              <span>ALT {solar.altDeg}°</span>
+              <span>AZ {solar.azDeg}°</span>
+              <span>AXIS 26.91°N</span>
+            </div>
+            <small>2-SECOND QUADRANT CALIBRATION</small>
+          </div>
+        </Html>
+      )}
+
+      <FinaleCallouts
+        progressRef={progressRef}
+        items={[
+          { pos: [0, 4.9, -2.5], label: '27m Samrat Gnomon (26.91° Axis)' },
+          { pos: [3.6, 2.2, 1.0], label: 'Equatorial Marble Quadrants (±2s)' },
+          { pos: [0, 6.2, 1.8], label: 'Ecliptic & Equatorial Rings' }
         ]}
       />
     </group>

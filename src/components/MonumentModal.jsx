@@ -2,7 +2,7 @@ import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react
 import { Canvas } from '@react-three/fiber';
 import { useProgress } from '@react-three/drei';
 import Lenis from 'lenis';
-import { X, Compass, Images } from 'lucide-react';
+import { X, Compass, Images, Music, Pause, Play, SkipForward } from 'lucide-react';
 import MonumentWorldScene from '../three/MonumentWorlds';
 import CanvasErrorBoundary from './CanvasErrorBoundary';
 import SpatialDock from './SpatialDock';
@@ -24,7 +24,10 @@ function SceneLoaderOverlay() {
 export default function MonumentModal({
   monumentId,
   onClose,
-  onSwitch
+  onSwitch,
+  audioStatus,
+  onToggleMusic,
+  onNextTrack
 }) {
   const monument = MONUMENTS.find((m) => m.id === monumentId);
   const scrollRef = useRef(null);
@@ -42,6 +45,7 @@ export default function MonumentModal({
   const [activeGreet, setActiveGreet] = useState(null);
   const [visionMode, setVisionMode] = useState('royal');
   const [solarTime, setSolarTime] = useState(null);
+  const [utsavMood, setUtsavMood] = useState('auto');
   const [eraMode, setEraMode] = useState('royal');
   const [depthZ, setDepthZ] = useState(0);
 
@@ -209,7 +213,8 @@ export default function MonumentModal({
       <div className="modal-canvas-wrap">
         <CanvasErrorBoundary>
           <Canvas
-            dpr={[1, 1.35]}
+            shadows
+            dpr={[1, 1.25]}
             camera={{ fov: 50, near: 0.2, far: 400 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
           >
@@ -221,6 +226,7 @@ export default function MonumentModal({
                 onGuardGreet={handleGuardGreet}
                 visionMode={visionMode}
                 solarTime={solarTime}
+                utsavMood={utsavMood}
                 eraMode={eraMode}
                 onTelemetry={setDepthZ}
               />
@@ -251,6 +257,31 @@ export default function MonumentModal({
         </div>
 
         <div className="modal-topbar-right">
+          {onToggleMusic && (
+            <div className="modal-music-pill">
+              <button
+                type="button"
+                className={`glass-btn ${audioStatus?.playing ? 'is-on' : ''}`}
+                onClick={onToggleMusic}
+                title="Play / Pause Rajasthani Folk Song"
+              >
+                {audioStatus?.playing ? <Pause size={14} /> : <Play size={14} />}
+                <Music size={14} />
+                <span className="dock-hide-sm">{audioStatus?.playing ? 'केसरिया बालम' : 'PLAY SONG'}</span>
+              </button>
+              {onNextTrack && (
+                <button
+                  type="button"
+                  className="glass-btn"
+                  onClick={onNextTrack}
+                  title="Switch Rajasthani Song"
+                  aria-label="Next Rajasthani Song"
+                >
+                  <SkipForward size={14} />
+                </button>
+              )}
+            </div>
+          )}
           <button
             type="button"
             className="glass-btn"
@@ -362,6 +393,8 @@ export default function MonumentModal({
         onChangeVision={setVisionMode}
         solarTime={solarTime}
         onChangeSolar={setSolarTime}
+        utsavMood={utsavMood}
+        onChangeUtsavMood={setUtsavMood}
         depthZ={depthZ}
         eraMode={zoneIdx === monument.zones.length - 1 ? eraMode : null}
         onChangeEra={zoneIdx === monument.zones.length - 1 ? setEraMode : null}

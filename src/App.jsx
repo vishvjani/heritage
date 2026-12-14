@@ -6,6 +6,8 @@ import {
   ArrowDown,
   Compass,
   Menu,
+  Pause,
+  Play,
   RotateCcw,
   X
 } from 'lucide-react';
@@ -14,7 +16,9 @@ import MonumentModal from './components/MonumentModal';
 import Preloader from './components/Preloader';
 import CanvasErrorBoundary from './components/CanvasErrorBoundary';
 import SpatialDock from './components/SpatialDock';
+import RajasthaniAudioPlayer from './components/RajasthaniAudioPlayer';
 import { JOURNEY_STAGES, MAIN_WELCOME, MONUMENTS } from './data/monuments';
+import { RAJASTHANI_TRACKS, RAJASTHAN_KHASIYAT } from './data/rajasthanCulture';
 
 export default function App() {
   const journeyRef = useRef(null);
@@ -40,7 +44,12 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [visionMode, setVisionMode] = useState('royal');
   const [solarTime, setSolarTime] = useState(null);
+  const [utsavMood, setUtsavMood] = useState('auto');
+  const [petalBurstTrigger, setPetalBurstTrigger] = useState(0);
   const [depthZ, setDepthZ] = useState(0);
+  const [playTriggerCount, setPlayTriggerCount] = useState(0);
+  const [audioStatus, setAudioStatus] = useState({ playing: false, track: null });
+  const audioApiRef = useRef(null);
 
   // Initialize Lenis smooth scroll & sync with 3D progress
   useEffect(() => {
@@ -184,7 +193,7 @@ export default function App() {
           <Canvas
             shadows
             frameloop={activeMonument ? 'never' : 'always'}
-            dpr={[1, 1.5]}
+            dpr={[1, 1.25]}
             camera={{ fov: 50, near: 0.3, far: 500 }}
             gl={{ antialias: true, powerPreference: 'high-performance' }}
             onCreated={() => setReady(true)}
@@ -198,6 +207,8 @@ export default function App() {
                 onStageChange={setStageIdx}
                 visionMode={visionMode}
                 solarTime={solarTime}
+                utsavMood={utsavMood}
+                petalBurstTrigger={petalBurstTrigger}
                 onTelemetry={setDepthZ}
               />
             </Suspense>
@@ -234,6 +245,12 @@ export default function App() {
         </nav>
 
         <div className="nav-actions">
+          <RajasthaniAudioPlayer
+            stageIdx={stageIdx}
+            playTriggerCount={playTriggerCount}
+            apiRef={audioApiRef}
+            onStatusChange={setAudioStatus}
+          />
           <button
             type="button"
             className="mobile-menu-btn"
@@ -264,7 +281,7 @@ export default function App() {
               </button>
             ))}
             <button type="button" onClick={() => scrollToSection('#heritage')}>
-              07 · Four Royal Palaces
+              07 · Five Royal Monuments
             </button>
           </div>
         </div>
@@ -274,18 +291,26 @@ export default function App() {
       <section className={`hero-overlay ${showHero ? 'is-visible' : ''}`} aria-label="Introduction">
         <div className="hero-scrim" />
         <div className="hero-content">
-          <span className="hero-kicker">EST. 1727 · SHILPA SHASTRA & RAJPUT ARCHITECTURE</span>
+          <span className="hero-kicker">खम्मा घणी हुकुम · पधारो म्हारे देश · EST. 1727</span>
           <h1>JAIPUR</h1>
           <p className="hero-subtitle">The Royal Dimension</p>
           <p className="hero-quote">
-            Walk through sculpted sandstone gateways, reflecting Charbagh pools, and mirrored Darbar halls.
+            Walk through sculpted sandstone gateways, reflecting Charbagh pools, and mirrored Darbar halls — accompanied by traditional Rajasthani Maand &amp; Kesariya Balam folk melodies.
           </p>
           <div className="hero-cta-row">
-            <button type="button" className="btn-gold" onClick={() => scrollToProgress(0.22)}>
-              ENTER THE PALACE
+            <button
+              type="button"
+              className="btn-gold"
+              onClick={() => {
+                setPlayTriggerCount((c) => c + 1);
+                setPetalBurstTrigger((c) => c + 1);
+                scrollToProgress(0.22);
+              }}
+            >
+              ENTER THE PALACE · पधारो सा
             </button>
             <button type="button" className="btn-outline" onClick={() => scrollToSection('#heritage')}>
-              4 MONUMENT WORLDS
+              5 MONUMENT WORLDS
             </button>
           </div>
         </div>
@@ -358,6 +383,8 @@ export default function App() {
         onChangeVision={setVisionMode}
         solarTime={solarTime}
         onChangeSolar={setSolarTime}
+        utsavMood={utsavMood}
+        onChangeUtsavMood={setUtsavMood}
         depthZ={depthZ}
       />
 
@@ -371,9 +398,9 @@ export default function App() {
         <section id="heritage" className="heritage-section">
           <div className="section-header">
             <span className="eyebrow">ARCHITECTURAL ARCHIVE · INTERACTIVE 3D WORLDS</span>
-            <h2>Four Palaces, Four Geometries of Kingship</h2>
+            <h2>Five Royal Monuments, Five Geometries of Jaipur</h2>
             <p className="section-lede">
-              Select any royal monument to step directly inside its 3D pavilion, inspect carved arches, and browse curated 2K archival plates.
+              Select any royal monument or astronomical observatory to step directly inside its 3D pavilion, inspect carved arches, and browse curated 2K archival plates.
             </p>
           </div>
 
@@ -395,7 +422,7 @@ export default function App() {
                     loading="lazy"
                   />
                   <div className="card-scrim" />
-                  <span className="card-badge">3D ARCHITECTURAL WALK · 4 ZONES</span>
+                  <span className="card-badge">3D ARCHITECTURAL WALK · {m.zones.length} ZONES</span>
                   <span className="card-year">{m.year}</span>
                 </div>
 
@@ -444,6 +471,42 @@ export default function App() {
             <div>
               <b>2019</b>
               <span>Walled City of Jaipur inscribed on the UNESCO World Heritage List</span>
+            </div>
+          </div>
+
+          <div className="khasiyat-showcase">
+            <div className="section-header khasiyat-header">
+              <span className="eyebrow">पधारो म्हारे देश · ESSENCE OF RAJASTHAN</span>
+              <h3>शाही स्वागत एवं राजस्थान की ख़ासियत</h3>
+              <p className="section-lede">
+                राजस्थानी संस्कृति का सार — अतिथि सत्कार, केसरिया मान, लोक मांड संगीत, और मरुधरा की अनमोल स्थापत्य व हस्तशिल्प धरोहर।
+              </p>
+            </div>
+            <div className="khasiyat-grid">
+              {RAJASTHAN_KHASIYAT.map((item) => {
+                const linkedTrack = RAJASTHANI_TRACKS[item.trackIndex];
+                const isThisPlaying = audioStatus.trackIdx === item.trackIndex && audioStatus.playing;
+                return (
+                  <article key={item.badge} className={`khasiyat-card ${isThisPlaying ? 'is-playing' : ''}`}>
+                    <div className="khasiyat-item-top">
+                      <span className="eyebrow">{item.badge}</span>
+                      {linkedTrack && (
+                        <button
+                          type="button"
+                          className={`khasiyat-play-btn ${isThisPlaying ? 'active' : ''}`}
+                          onClick={() => audioApiRef.current?.playTrackIndex(item.trackIndex)}
+                        >
+                          {isThisPlaying ? <Pause size={12} /> : <Play size={12} />}
+                          <span>{isThisPlaying ? 'PLAYING' : `बजाएं · ${linkedTrack.shortLabel}`}</span>
+                        </button>
+                      )}
+                    </div>
+                    <h4>{item.titleHi}</h4>
+                    <small>{item.titleEn}</small>
+                    <p>{item.detail}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -497,6 +560,9 @@ export default function App() {
           monumentId={activeMonument}
           onClose={() => setActiveMonument(null)}
           onSwitch={(id) => setActiveMonument(id)}
+          audioStatus={audioStatus}
+          onToggleMusic={() => audioApiRef.current?.togglePlay()}
+          onNextTrack={() => audioApiRef.current?.nextTrack()}
         />
       )}
     </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
+import { DeepotsavDiyas, PushpaVarsha } from './PushpaVarsha';
 
 const _dawnCol = new THREE.Color('#ff9d7a');
 const _noonCol = new THREE.Color('#fff4e2');
@@ -34,6 +35,8 @@ function getCachedEdgeGeo(geometry) {
 export default function Spatial4DSystem({
   visionMode = 'royal',
   solarTime = null,
+  utsavMood = 'auto',
+  petalBurstTrigger = 0,
   onTelemetry
 }) {
   const { scene, camera } = useThree();
@@ -171,8 +174,48 @@ export default function Spatial4DSystem({
     };
   }, [visionMode, scene, edgeLineMat]);
 
-  // 4D Solar Time Scrubber lighting
+  // 4D Solar Time Scrubber + Utsav Moods (Pratahkal Dawn, Gangaur Rose Dusk, Deepotsav)
   useEffect(() => {
+    const moodMap = {
+      dawn: {
+        pos: [28, 12, 16],
+        sunCol: new THREE.Color('#ffaf7a'),
+        bgCol: new THREE.Color('#3b2029'),
+        sunInt: 2.6,
+        hemiInt: 1.05
+      },
+      gangaur: {
+        pos: [-26, 10, -14],
+        sunCol: new THREE.Color('#ff8f7d'),
+        bgCol: new THREE.Color('#381628'),
+        sunInt: 2.25,
+        hemiInt: 0.92
+      },
+      deepotsav: {
+        pos: [12, 22, -18],
+        sunCol: new THREE.Color('#7b9dff'),
+        bgCol: new THREE.Color('#07040f'),
+        sunInt: 0.48,
+        hemiInt: 0.44
+      }
+    };
+
+    if (utsavMood !== 'auto' && moodMap[utsavMood]) {
+      const m = moodMap[utsavMood];
+      scene.traverse((obj) => {
+        if (obj.isDirectionalLight) {
+          obj.position.set(m.pos[0], m.pos[1], m.pos[2]);
+          obj.color.copy(m.sunCol);
+          obj.intensity = m.sunInt;
+        } else if (obj.isHemisphereLight) {
+          obj.intensity = m.hemiInt;
+        }
+      });
+      if (scene.background && scene.background.isColor) scene.background.copy(m.bgCol);
+      if (scene.fog) scene.fog.color.copy(m.bgCol);
+      return;
+    }
+
     if (solarTime === null || solarTime === undefined) return;
     const t = THREE.MathUtils.clamp(solarTime, 0, 1);
     const angle = t * Math.PI * 1.12;
@@ -204,7 +247,7 @@ export default function Spatial4DSystem({
 
     if (scene.background && scene.background.isColor) scene.background.copy(_bgTmp);
     if (scene.fog) scene.fog.color.copy(_bgTmp);
-  }, [solarTime, scene]);
+  }, [solarTime, utsavMood, scene]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -215,14 +258,23 @@ export default function Spatial4DSystem({
     if (scanMatRef.current) {
       scanMatRef.current.uniforms.uTime.value = t;
     }
-    if (onTelemetry && t - lastTelRef.current > 0.14) {
+    if (onTelemetry && t - lastTelRef.current > 0.35) {
       lastTelRef.current = t;
-      onTelemetry(Math.round(Math.abs(camera.position.z - 12)));
+      onTelemetry(Math.round(Math.abs(camera.position.z - 12) / 2) * 2);
     }
   });
 
   return (
     <>
+      {/* Royal Marigold & Rose Pushpa-Varsha + Deepotsav Floating Diyas */}
+      <PushpaVarsha
+        burstTrigger={petalBurstTrigger}
+        continuous={utsavMood === 'gangaur'}
+        origin={[0, 10.5, -10]}
+        spread={[18, 22]}
+      />
+      <DeepotsavDiyas active={utsavMood === 'deepotsav'} />
+
       {/* Surface-Sampled Elevation-Mapped LiDAR Point Cloud */}
       <points ref={lidarPointsRef} visible={false} userData={{ _is4DOverlay: true }}>
         <bufferGeometry />

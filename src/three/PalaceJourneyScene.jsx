@@ -134,7 +134,7 @@ function HotspotMarkers({ progressRef, activeHotspot, onSelectHotspot }) {
   });
 }
 
-export default function PalaceJourneyScene({
+const PalaceJourneyScene = React.memo(function PalaceJourneyScene({
   progressRef,
   dragOffsetRef,
   activeHotspot,
@@ -142,6 +142,8 @@ export default function PalaceJourneyScene({
   onStageChange,
   visionMode = 'royal',
   solarTime = null,
+  utsavMood = 'auto',
+  petalBurstTrigger = 0,
   onTelemetry
 }) {
   const { camera, scene, size } = useThree();
@@ -228,12 +230,12 @@ export default function PalaceJourneyScene({
     camera.lookAt(_target);
     const portraitBoost = size.width < size.height ? 12 : 0;
     const nextFov = THREE.MathUtils.lerp(52, 46, Math.sin(p * Math.PI)) + portraitBoost;
-    if (Math.abs(camera.fov - nextFov) > 0.05) {
+    if (Math.abs(camera.fov - nextFov) > 0.25) {
       camera.fov = nextFov;
       camera.updateProjectionMatrix();
     }
 
-    if (solarTime === null || solarTime === undefined) {
+    if ((solarTime === null || solarTime === undefined) && utsavMood === 'auto') {
       // Smooth Warm Golden-Hour -> Royal Dusk -> Deep Starlit Indigo Night (ZERO whiteout!)
       const duskMix = THREE.MathUtils.smoothstep(p, 0.42, 0.72);
       const nightMix = THREE.MathUtils.smoothstep(p, 0.72, 0.94);
@@ -274,8 +276,8 @@ export default function PalaceJourneyScene({
         intensity={2.2}
         color="#ffd09b"
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0004}
+        shadow-mapSize={[512, 512]}
+        shadow-bias={-0.0005}
       />
 
       <Sparkles
@@ -492,13 +494,17 @@ export default function PalaceJourneyScene({
       <Spatial4DSystem
         visionMode={visionMode}
         solarTime={solarTime}
+        utsavMood={utsavMood}
+        petalBurstTrigger={petalBurstTrigger}
         onTelemetry={onTelemetry}
       />
 
       <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur levels={2} luminanceThreshold={0.92} intensity={0.34} radius={0.5} />
+        <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
         <Vignette eskil={false} offset={0.22} darkness={0.58} />
       </EffectComposer>
     </>
   );
-}
+});
+
+export default PalaceJourneyScene;

@@ -132,7 +132,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 5vw 16px;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) clamp(16px, 3vw, 48px) 14px;
   transition: background 0.45s ease, border-color 0.45s ease, backdrop-filter 0.45s ease;
   border-bottom: 1px solid transparent;
   background: linear-gradient(180deg, rgba(8, 4, 12, 0.62) 0%, rgba(8, 4, 12, 0) 100%);
@@ -158,16 +159,17 @@ button {
 
 .nav-links {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   align-items: center;
 }
 
 .nav-links button {
   position: relative;
   font-family: 'Cinzel', serif;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  padding: 8px 13px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  padding: 7px clamp(7px, 0.85vw, 13px);
+  white-space: nowrap;
   color: var(--champagne);
   border: 1px solid transparent;
   transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
@@ -426,7 +428,7 @@ button {
 
 .stage-hud {
   position: fixed;
-  bottom: 92px;
+  bottom: 132px;
   left: 5vw;
   right: 5vw;
   z-index: 14;
@@ -677,7 +679,7 @@ button {
 /* Royal Sipahi Welcome Cards */
 .sipahi-welcome {
   position: fixed;
-  top: 86px;
+  top: 96px;
   left: 5vw;
   z-index: 15;
   max-width: min(460px, 88vw);
@@ -1309,7 +1311,7 @@ button {
 
 .modal-caption {
   position: fixed;
-  bottom: 108px;
+  bottom: 136px;
   left: 5vw;
   z-index: 7;
   pointer-events: none;
@@ -1326,7 +1328,7 @@ button {
 .modal-chronicle {
   position: fixed;
   right: 54px;
-  bottom: 108px;
+  bottom: 136px;
   z-index: 7;
   width: min(340px, 84vw);
   padding: 20px 22px;
@@ -1516,15 +1518,17 @@ button {
   transform: translateX(-50%);
   z-index: 18;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 8px 14px;
   max-width: 94vw;
   background: rgba(8, 5, 14, 0.92);
   border: 1px solid rgba(71, 230, 214, 0.35);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
   pointer-events: auto;
-  overflow-x: auto;
+  overflow-x: visible;
   scrollbar-width: none;
 }
 
@@ -1659,58 +1663,157 @@ button {
 
   .mobile-menu-btn {
     display: inline-flex;
+    padding: 6px;
+  }
+
+  .brand-mark {
+    font-size: 17px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-kicker {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(34px, 10vw, 48px);
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+  }
+
+  .hero-subtitle {
+    font-size: 10.5px;
+    letter-spacing: 0.26em;
+    padding-left: 0.26em;
+    margin: 8px 0;
+  }
+
+  .hero-quote {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 0 auto 20px;
+  }
+
+  .btn-gold,
+  .btn-outline {
+    padding: 11px 18px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .scroll-cue {
+    bottom: 16px;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrow {
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+    margin-bottom: 5px;
   }
 
   .heritage-section {
-    padding: 72px 5vw 56px;
+    padding: 64px 5vw 48px;
   }
 
   .explore-section {
-    padding: 54px 5vw 48px;
+    padding: 46px 5vw 40px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-header h2,
+  .explore-copy h2 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .section-lede {
+    font-size: 15px;
+    line-height: 1.48;
   }
 
   .card-media {
-    height: 220px;
+    height: 205px;
   }
 
   .card-badge {
     top: auto;
-    bottom: 12px;
-    left: 12px;
-    font-size: 8px;
-    letter-spacing: 0.14em;
-    max-width: calc(100% - 24px);
+    bottom: 10px;
+    left: 10px;
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+    max-width: calc(100% - 20px);
   }
 
   .card-year {
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
+    font-size: 9.5px;
+    padding: 4px 9px;
   }
 
   .card-body {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .card-title-row h3 {
+    font-size: 19px;
+  }
+
+  .card-sub {
+    font-size: 15px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .card-stats {
+    padding: 10px 0;
+    margin-bottom: 14px;
+  }
+
+  .card-stats b {
+    font-size: 18px;
+  }
+
+  .card-stats span {
+    font-size: 9.5px;
   }
 
   .city-facts b {
-    font-size: 38px;
+    font-size: 30px;
+  }
+
+  .city-facts span {
+    font-size: 12.5px;
   }
 
   .stage-hud {
     left: 12px;
     right: 12px;
-    bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
   }
 
   .modal-caption {
     left: 12px;
-    right: 36px;
-    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+    right: 34px;
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
   }
 
   .caption-card {
-    padding: 12px 14px;
+    padding: 10px 12px;
     max-width: 100%;
-    max-height: 30dvh;
+    max-height: 28dvh;
     overflow-y: auto;
     overflow-x: hidden;
     pointer-events: auto;
@@ -1718,22 +1821,49 @@ button {
 
   .caption-card h2,
   .caption-card h3 {
-    font-size: 17px;
-    margin-bottom: 6px;
+    font-size: 15px;
+    margin-bottom: 4px;
   }
 
   .caption-card p {
-    font-size: 14.5px;
+    font-size: 13px;
     line-height: 1.38;
   }
 
   .importance-box {
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+
+  .importance-box span {
+    font-size: 8px;
+    letter-spacing: 0.16em;
   }
 
   .importance-box p {
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .spec-chip {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    margin-top: 8px;
+  }
+
+  .modal-intro h2 {
+    font-size: clamp(28px, 8.2vw, 40px);
+    letter-spacing: 0.1em;
+  }
+
+  .modal-intro p {
+    font-size: 15px;
+  }
+
+  .modal-sipahi-card {
+    margin-top: 14px;
+    padding: 11px 14px;
   }
 
   .quick-links {
@@ -1764,41 +1894,534 @@ button {
   }
 
   .spatial-dock {
-    bottom: calc(36px + env(safe-area-inset-bottom, 0px));
-    padding: 6px 8px;
-    gap: 5px 8px;
+    bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+    padding: 5px 7px;
+    gap: 4px 6px;
     max-width: calc(100vw - 16px);
   }
 
   .dock-pill {
-    padding: 4px 7px;
-    font-size: 8.5px;
-    letter-spacing: 0.08em;
+    padding: 3px 6px;
+    font-size: 8px;
+    letter-spacing: 0.06em;
   }
 
   .dock-tag {
-    font-size: 8px;
-    letter-spacing: 0.1em;
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
     margin-right: 2px;
   }
 
   .dock-solar input[type='range'] {
-    width: 60px;
+    width: 56px;
   }
 
   .finale-callout {
-    max-width: 145px;
+    max-width: 140px;
     white-space: normal;
-    font-size: 8.5px;
-    padding: 5px 8px;
+    font-size: 8px;
+    padding: 4px 7px;
     line-height: 1.3;
+  }
+
+  .jantar-live-hud {
+    min-width: 170px;
+    padding: 8px 10px;
+  }
+
+  .jantar-live-hud strong {
+    font-size: 13.5px;
   }
 
   .sipahi-welcome,
   .guard-toast {
-    top: 72px;
-    padding: 12px 15px;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    padding: 10px 13px;
   }
+
+  .sipahi-badge {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+  }
+
+  .sipahi-hindi {
+    font-size: 13.5px;
+    line-height: 1.38;
+  }
+
+  .sipahi-eng {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .mobile-drawer-links button {
+    font-size: 18px;
+    padding: 9px 0;
+  }
+
+  .audio-title-text,
+  .swagat-pill-btn span {
+    display: none;
+  }
+
+  .swagat-drawer {
+    top: 64px;
+    left: 10px;
+    right: 10px;
+    bottom: 14px;
+    width: auto;
+    padding: 14px;
+  }
+
+  .swagat-drawer-head h4 {
+    font-size: 16px;
+  }
+
+  .khasiyat-header h3 {
+    font-size: 20px;
+  }
+
+  .khasiyat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .khasiyat-card {
+    padding: 16px;
+  }
+
+  .khasiyat-card h4 {
+    font-size: 16px;
+  }
+
+  .khasiyat-card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+}
+
+/* ============================================================
+   RAJASTHANI FOLK MUSIC, SWAGAT & KHASIYAT SHOWCASE
+   ============================================================ */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rajasthan-audio-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: rgba(12, 6, 15, 0.88);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.audio-play-btn,
+.swagat-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--champagne);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.audio-title-text {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .audio-title-text {
+    display: none;
+  }
+}
+
+.audio-play-btn:hover,
+.audio-icon-btn:hover,
+.swagat-pill-btn:hover {
+  background: rgba(201, 164, 92, 0.18);
+  color: var(--gold-bright);
+}
+
+.audio-play-btn.is-playing {
+  color: var(--gold-bright);
+}
+
+.audio-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--champagne);
+  border-left: 1px solid rgba(201, 164, 92, 0.22);
+}
+
+.swagat-pill-btn {
+  border-left: 1px solid rgba(201, 164, 92, 0.28);
+  color: var(--gold-bright);
+}
+
+.swagat-pill-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.audio-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.audio-eq i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: var(--gold-bright);
+  transition: height 0.2s ease;
+}
+
+.audio-play-btn.is-playing .audio-eq i {
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.audio-play-btn.is-playing .audio-eq i:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.audio-play-btn.is-playing .audio-eq i:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    height: 3px;
+  }
+  50% {
+    height: 11px;
+  }
+}
+
+.swagat-drawer {
+  position: fixed;
+  top: 76px;
+  right: 4vw;
+  bottom: 30px;
+  z-index: 35;
+  width: min(430px, 92vw);
+  padding: 20px;
+  background: rgba(12, 6, 16, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-top: 2px solid var(--gold-bright);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.swagat-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.swagat-drawer-head h4 {
+  font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: var(--champagne);
+}
+
+.swagat-quote-box {
+  padding: 14px 16px;
+  background: rgba(84, 18, 34, 0.34);
+  border: 1px solid rgba(201, 164, 92, 0.4);
+  border-left: 3px solid var(--gold-bright);
+}
+
+.swagat-music-box {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swagat-music-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  font-size: 12px;
+  color: var(--gold-bright);
+}
+
+.swagat-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swagat-track-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  text-align: left;
+  border: 1px solid rgba(201, 164, 92, 0.26);
+  background: rgba(8, 4, 12, 0.6);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.swagat-track-btn.active,
+.swagat-track-btn:hover {
+  border-color: var(--gold-bright);
+  background: rgba(201, 164, 92, 0.14);
+}
+
+.swagat-track-btn strong {
+  display: block;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 13px;
+  color: var(--champagne);
+}
+
+.swagat-track-btn small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.swagat-track-btn > span {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.swagat-vol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.swagat-vol-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--gold-bright);
+}
+
+.khasiyat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.khasiyat-item {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.khasiyat-item.is-playing,
+.khasiyat-card.is-playing {
+  border-color: var(--gold-bright);
+  background: rgba(201, 164, 92, 0.1);
+}
+
+.khasiyat-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.khasiyat-item-top .eyebrow {
+  margin-bottom: 0;
+}
+
+.khasiyat-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: rgba(8, 4, 12, 0.72);
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.khasiyat-play-btn:hover,
+.khasiyat-play-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.khasiyat-item h5 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 2px 0;
+  color: var(--champagne);
+}
+
+.khasiyat-item small {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+.khasiyat-item p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #dfd0b4;
+}
+
+.khasiyat-showcase {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid rgba(201, 164, 92, 0.22);
+}
+
+.khasiyat-header h3 {
+  font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: var(--champagne);
+}
+
+.khasiyat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.khasiyat-card {
+  padding: 24px;
+  background: linear-gradient(155deg, rgba(22, 10, 24, 0.94), rgba(10, 5, 14, 0.96));
+  border: 1px solid rgba(201, 164, 92, 0.32);
+  border-left: 3px solid var(--gold-bright);
+}
+
+.khasiyat-card h4 {
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 4px;
+  color: var(--champagne);
+}
+
+.khasiyat-card small {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.khasiyat-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #e4d4b7;
+}
+
+.modal-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Featured 5th UNESCO Monument (Jantar Mantar) full-width horizontal showcase on desktop */
+@media (min-width: 961px) {
+  .monument-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .monument-card:last-child:nth-child(odd) .card-media {
+    height: 100%;
+    min-height: 360px;
+  }
+
+  .monument-card:last-child:nth-child(odd) .card-body {
+    justify-content: center;
+    padding: 32px 36px;
+  }
+}
+
+.jantar-live-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: rgba(10, 5, 16, 0.93);
+  border: 1px solid rgba(231, 198, 127, 0.62);
+  border-left: 3px solid #47e6d6;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+  min-width: 225px;
+  pointer-events: none;
+}
+
+.jantar-live-hud strong {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: #47e6d6;
+  letter-spacing: 0.1em;
+}
+
+.jantar-hud-row {
+  display: flex;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--champagne);
+}
+
+.jantar-live-hud small {
+  font-family: 'Cinzel', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
 }
 
 @media (max-height: 580px) {

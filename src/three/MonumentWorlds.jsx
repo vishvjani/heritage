@@ -30,8 +30,16 @@ import {
   AmberMirrorFinale,
   CityVastuFinale,
   HawaVenturiFinale,
-  JalCutawayFinale
+  JalCutawayFinale,
+  JantarSamratFinale
 } from './HeritageFinales';
+import {
+  JaiPrakashBowl,
+  RamaYantraDrum,
+  RashivalayaArc,
+  SamratYantraMonument,
+  computeJantarSolar
+} from './JantarYantras';
 import Spatial4DSystem from './Spatial4DSystem';
 
 const _pos = new THREE.Vector3();
@@ -660,13 +668,145 @@ function JalWorld({ progressRef, dragRef, onGuardGreet, eraMode }) {
   );
 }
 
-export default function MonumentWorldScene({
+/* ============================================================================
+   5. JANTAR MANTAR — Jai Prakash Bowls -> Rama & Rashivalaya -> Samrat Yantra
+   ============================================================================ */
+function JantarWorld({ progressRef, dragRef, onGuardGreet, eraMode, solarTime, utsavMood }) {
+  const { camera, size } = useThree();
+  const sandstone = useMemo(() => getSandstoneTexture(6, 2), []);
+  const marble = useMemo(() => getMarbleFloorTexture(8, 12), []);
+  const smoothP = useRef(0);
+
+  const liveSolar = useMemo(() => computeJantarSolar(solarTime, utsavMood), [solarTime, utsavMood]);
+
+  const { posCurve, lookCurve } = useMemo(
+    () => ({
+      posCurve: new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 3.2, 14),     // Observatory Entrance Courtyard
+        new THREE.Vector3(-1.8, 3.6, -2),  // Passing Scholar Guard toward Jai Prakash Bowls
+        new THREE.Vector3(-3.6, 3.9, -19), // Passing Rama Yantra & Rashivalaya
+        new THREE.Vector3(-4.2, 4.8, -34), // Sweeping past monumental 27m Samrat Yantra (+X side)
+        new THREE.Vector3(0, 4.4, -46),    // Facing Hero Jantar Photo Portal (z=-54)
+        new THREE.Vector3(0, 4.6, -56),    // Stepping THROUGH Doors of Jantar Mantar Portal
+        new THREE.Vector3(3.4, 5.6, -64)   // Overlooking Live Solar Sundial & Celestial Orrery
+      ]),
+      lookCurve: new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 3.2, -6),
+        new THREE.Vector3(-2.4, 2.2, -12),
+        new THREE.Vector3(2.5, 3.4, -26),
+        new THREE.Vector3(5.2, 3.6, -36),
+        new THREE.Vector3(0, 4.6, -54),
+        new THREE.Vector3(0, 3.6, -74),
+        new THREE.Vector3(0, 3.2, -76)
+      ])
+    }),
+    []
+  );
+
+  useFrame((_, delta) =>
+    updateCameraAlongCurve(camera, size, smoothP, progressRef, posCurve, lookCurve, dragRef, delta)
+  );
+
+  return (
+    <>
+      <color attach="background" args={['#1d1122']} />
+      <fogExp2 attach="fog" args={['#261529', 0.0044]} />
+      <Stars radius={165} depth={40} count={1800} factor={2.8} fade />
+      <hemisphereLight args={['#ffe8c8', '#2a1626', 1.0]} />
+      <directionalLight
+        position={liveSolar.sunPos}
+        intensity={liveSolar.isDaylight ? 2.65 : 0.7}
+        color={liveSolar.isDaylight ? '#ffd89e' : '#8aaeff'}
+        castShadow
+        shadow-mapSize={[512, 512]}
+        shadow-bias={-0.0005}
+      />
+
+      {/* Observatory Sandstone Courtyard Floor */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -32]} receiveShadow>
+        <planeGeometry args={[48, 120]} />
+        <meshStandardMaterial map={sandstone} color="#c98569" roughness={0.82} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -30]} receiveShadow>
+        <planeGeometry args={[8.5, 96]} />
+        <meshStandardMaterial map={marble} color="#efe2cd" roughness={0.34} />
+      </mesh>
+
+      {/* Entrance Arch & Scholar Guard */}
+      <CuspedArch position={[0, 0, 4]} width={12} height={8.0} depth={1.2} archHeight={3.4} color="#d4886a" fresco />
+      <RajputSipahi
+        guardId="entry"
+        onGreet={onGuardGreet}
+        position={[-3.6, 0, 1.5]}
+        rotation={[0, 0.4, 0]}
+        robeColor="#5d1a32"
+        turbanColor="#e0a444"
+      />
+
+      {/* Twin Jai Prakash Hemispherical Sky-Bowls */}
+      <JaiPrakashBowl position={[-6.2, 0.05, -9]} radius={2.6} />
+      <JaiPrakashBowl position={[6.2, 0.05, -9]} radius={2.6} />
+      <ArchPhotoPortal imageUrl="/assets/plate_jantar.jpg" position={[-8.6, 3.6, -12]} rotation={[0, Math.PI / 2, 0]} width={4.6} height={3.1} />
+
+      {/* Rama Yantra & Rashivalaya Zodiac Arc */}
+      <RamaYantraDrum position={[-6.8, 0.02, -23]} radius={2.6} height={3.2} />
+      <RashivalayaArc position={[6.2, 0.02, -23]} />
+      <ArchPhotoPortal imageUrl="/assets/ex_jantar_samrat.jpg" position={[8.6, 3.6, -24]} rotation={[0, -Math.PI / 2, 0]} width={4.6} height={3.1} />
+
+      {/* Monumental Vrihat Samrat Yantra (27m Sundial on eastern observatory deck) */}
+      <SamratYantraMonument
+        position={[5.4, 0.02, -35]}
+        rotation={[0, -0.22, 0]}
+        scale={0.72}
+        solarTime={solarTime}
+        utsavMood={utsavMood}
+      />
+
+      {/* Inner Astronomer Sentry */}
+      <RajputSipahi
+        guardId="inner"
+        onGreet={onGuardGreet}
+        position={[-4.2, 0, -45]}
+        rotation={[0, 0.5, 0]}
+        robeColor="#5d1a32"
+        turbanColor="#d4af5a"
+      />
+
+      {/* Doors of Jantar Mantar Hero Photo Portal -> Camera walks THROUGH into Live Solar Orrery */}
+      <group position={[0, 0, -54]}>
+        <CuspedArch width={12.5} height={8.4} depth={1.2} archHeight={3.6} color="#d89272" fresco />
+        <PhotoPortalGate
+          imageUrl="/assets/hq_jantar.jpg"
+          position={[0, 3.4, 0.2]}
+          width={7.4}
+          height={4.6}
+          progressRef={progressRef}
+          openStart={0.64}
+          openEnd={0.80}
+        />
+        <Chhatri position={[-4.6, 8.4, 0]} scale={0.85} />
+        <Chhatri position={[4.6, 8.4, 0]} scale={0.85} />
+      </group>
+
+      <JantarSamratFinale
+        progressRef={progressRef}
+        eraMode={eraMode}
+        solarTime={solarTime}
+        utsavMood={utsavMood}
+        position={[0, 0, -76]}
+      />
+    </>
+  );
+}
+
+const MonumentWorldScene = React.memo(function MonumentWorldScene({
   monumentId,
   progressRef,
   dragRef,
   onGuardGreet,
   visionMode = 'royal',
   solarTime = null,
+  utsavMood = 'auto',
   eraMode = 'royal',
   onTelemetry
 }) {
@@ -677,15 +817,28 @@ export default function MonumentWorldScene({
       {monumentId === 'amber' && <AmberWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
       {monumentId === 'city' && <CityWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
       {monumentId === 'jal' && <JalWorld progressRef={progressRef} dragRef={dragRef} onGuardGreet={onGuardGreet} eraMode={eraMode} />}
+      {monumentId === 'jantar' && (
+        <JantarWorld
+          progressRef={progressRef}
+          dragRef={dragRef}
+          onGuardGreet={onGuardGreet}
+          eraMode={eraMode}
+          solarTime={solarTime}
+          utsavMood={utsavMood}
+        />
+      )}
       <Spatial4DSystem
         visionMode={visionMode}
         solarTime={solarTime}
+        utsavMood={utsavMood}
         onTelemetry={onTelemetry}
       />
       <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur levels={2} luminanceThreshold={0.92} intensity={0.34} radius={0.5} />
+        <Bloom mipmapBlur levels={1} luminanceThreshold={0.94} intensity={0.32} radius={0.45} />
         <Vignette eskil={false} offset={0.22} darkness={0.55} />
       </EffectComposer>
     </>
   );
-}
+});
+
+export default MonumentWorldScene;

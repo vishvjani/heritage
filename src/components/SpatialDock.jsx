@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScanLine, SunMedium, Box } from 'lucide-react';
+import { ScanLine, SunMedium, Box, Sparkles } from 'lucide-react';
 
 function formatSolarLabel(val) {
   if (val === null || val === undefined) return 'AUTO';
@@ -14,6 +14,8 @@ export default function SpatialDock({
   onChangeVision,
   solarTime,
   onChangeSolar,
+  utsavMood = 'auto',
+  onChangeUtsavMood,
   depthZ = 0,
   eraMode = null,
   onChangeEra = null,
@@ -46,6 +48,34 @@ export default function SpatialDock({
 
       <div className="dock-sep" />
 
+      {onChangeUtsavMood && (
+        <>
+          <div className="dock-group">
+            <span className="dock-tag">
+              <Sparkles size={12} />
+              <span>उत्सव MOODS</span>
+            </span>
+            {[
+              { id: 'auto', label: 'AUTO' },
+              { id: 'dawn', label: 'प्रातःकाल' },
+              { id: 'gangaur', label: 'गणगौर' },
+              { id: 'deepotsav', label: 'दीपोत्सव' }
+            ].map((u) => (
+              <button
+                key={u.id}
+                type="button"
+                className={`dock-pill ${utsavMood === u.id ? 'active' : ''}`}
+                onClick={() => onChangeUtsavMood(u.id)}
+              >
+                {u.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="dock-sep" />
+        </>
+      )}
+
       <div className="dock-group dock-solar">
         <span className="dock-tag">
           <SunMedium size={12} />
@@ -57,7 +87,10 @@ export default function SpatialDock({
           max={1}
           step={0.01}
           value={solarTime ?? 0.65}
-          onChange={(e) => onChangeSolar(parseFloat(e.target.value))}
+          onChange={(e) => {
+            if (onChangeUtsavMood && utsavMood !== 'auto') onChangeUtsavMood('auto');
+            onChangeSolar(parseFloat(e.target.value));
+          }}
           aria-label="4D Solar Time Scrubber"
         />
         {solarTime !== null && (

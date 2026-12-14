@@ -277,3 +277,68 @@ export function getGlowTexture() {
   cache.set('glow', tex);
   return tex;
 }
+
+export function getSandstoneBumpTexture(repeatX = 4, repeatY = 2) {
+  const key = `sand_bump_${repeatX}_${repeatY}`;
+  if (cache.has(key)) return cache.get(key);
+
+  const [c, ctx] = makeCanvas(512, 512);
+  ctx.fillStyle = '#9a9a9a';
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let i = 0; i < 4500; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const v = Math.random() < 0.5 ? 115 : 190;
+    ctx.fillStyle = `rgba(${v}, ${v}, ${v}, 0.2)`;
+    ctx.fillRect(x, y, 2 + Math.random() * 9, 1 + Math.random() * 3);
+  }
+
+  const rows = 8;
+  const rowH = 512 / rows;
+  ctx.strokeStyle = '#181818';
+  ctx.lineWidth = 4;
+  for (let r = 0; r < rows; r++) {
+    const y = r * rowH;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(512, y);
+    ctx.stroke();
+    const offset = (r % 2) * 64;
+    for (let x = offset; x < 512; x += 128) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + rowH);
+      ctx.stroke();
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  cache.set(key, tex);
+  return tex;
+}
+
+export function getMarbleBumpTexture(repeatX = 6, repeatY = 8) {
+  const key = `marble_bump_${repeatX}_${repeatY}`;
+  if (cache.has(key)) return cache.get(key);
+
+  const [c, ctx] = makeCanvas(512, 512);
+  ctx.fillStyle = '#c8c8c8';
+  ctx.fillRect(0, 0, 512, 512);
+  const step = 128;
+  ctx.strokeStyle = '#383838';
+  ctx.lineWidth = 3;
+  for (let gx = 0; gx < 512; gx += step) {
+    for (let gy = 0; gy < 512; gy += step) {
+      ctx.strokeRect(gx + 3, gy + 3, step - 6, step - 6);
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  cache.set(key, tex);
+  return tex;
+}

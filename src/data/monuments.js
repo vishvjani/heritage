@@ -426,6 +426,85 @@ const RAW_MONUMENTS = [
       '/assets/ex_jal_nahargarh.jpg',
       '/assets/plate_jal1.jpg'
     ]
+  },
+  {
+    id: 'jantar',
+    name: 'Jantar Mantar',
+    subtitle: 'Astronomical Observatory',
+    year: '1734',
+    architect: 'Maharaja Sawai Jai Singh II',
+    patron: 'Kachwaha Observatory · UNESCO 2010',
+    welcome: {
+      rajasthani: 'खम्मा घणी! जंतर मंतर — समय, सूर्य और नक्षत्रों की पाषाण वेधशाला में पधारें',
+      english: 'Khamma Ghani — Step into Jai Singh II’s 1734 stone observatory housing the world’s largest sundial.'
+    },
+    greetings: {
+      entry: {
+        rajasthani: 'पधारो सा! जंतर मंतर के खगोल प्रांगण में आपका शाही स्वागत है',
+        english: 'Observatory Scholar: Welcome to the 19 astronomical instruments calibrated to Jaipur’s 26.91° N sky.'
+      },
+      inner: {
+        rajasthani: 'हुकुम! आगे 27 मीटर ऊँचे वृहत् सम्राट यंत्र पर सूर्य की छाया से सटीक समय देखें',
+        english: 'Astronomer Guard: Behold the 27-meter Vrihat Samrat Yantra reading solar time to two-second precision.'
+      }
+    },
+    cardImage: '/assets/hq_jantar.jpg',
+    cardPosition: 'center 45%',
+    summary:
+      'Built in 1734 by astronomer-king Sawai Jai Singh II, Jantar Mantar turns monumental pink sandstone and Makrana marble into 19 precision celestial calculators.',
+    stats: [
+      { label: 'Yantras', value: '19' },
+      { label: 'Samrat Ht', value: '27 m' },
+      { label: 'Precision', value: '2 sec' }
+    ],
+    proptechSpec: '26.91° N EQUATORIAL GNOMON · UNESCO WORLD HERITAGE 2010',
+    zones: [
+      {
+        tag: 'CELESTIAL COURTYARD · 1734',
+        title: 'Gateway of the Astronomer-King',
+        caption: 'Sawai Jai Singh II built five observatories across India; Jaipur’s Jantar Mantar is the largest and best preserved, crafted in masonry so metal warping never ruins a reading.',
+        importance: 'Monolithic stone scale reduces human observational error to fractions of a degree.'
+      },
+      {
+        tag: 'SKY HEMISPHERE · JAI PRAKASH',
+        title: 'Jai Prakash Yantra Twin Bowls',
+        caption: 'Two sunken Makrana marble hemispheres map an inverted mirror of the celestial vault; taut brass crosswires cast solar shadows directly onto engraved zodiac and hour arcs.',
+        importance: 'Astronomers walk inside the marble bowls to read altitude, azimuth, and declination simultaneously.'
+      },
+      {
+        tag: 'AZIMUTH & ZODIAC · RAMA & RASHIVALAYA',
+        title: 'Rama Yantra & 12 Rashivalaya Sundials',
+        caption: 'Slotted cylindrical stone sectors track planetary elevation while twelve inclined gnomons align individually with the twelve signs of the zodiac (Rashis).',
+        importance: 'Bridges Horizon-Zenith, Equatorial, and Ecliptic coordinate systems in one stone campus.'
+      },
+      {
+        tag: 'WORLD’S LARGEST SUNDIAL',
+        title: 'Vrihat Samrat Yantra (27 m)',
+        caption: 'Rising 27 meters high, its triangular gnomon ramp is angled at exactly 26.91° — parallel to Earth’s rotational axis — casting a razor-sharp shadow across marble quadrants.',
+        importance: 'The Sun’s shadow glides at ~1 mm per second, reading Jaipur local solar time down to 2 seconds.'
+      },
+      {
+        tag: '3D ASTRONOMICAL FINALE · LIVE SOLAR DIAL',
+        title: 'Equatorial Shadow & Celestial Orrery',
+        caption: 'Watch the live Jaipur solar vector strike the 26.91° gnomon and trace real solar time across the calibrated marble quadrant and ecliptic rings.',
+        importance: 'Inscribed on the UNESCO World Heritage List in 2010 as a masterpiece of architectural astronomy.'
+      }
+    ],
+    timeline: [
+      { year: '1728–34', title: 'Observatory Constructed', note: 'Sawai Jai Singh II erects 19 stone-and-marble yantras in his newly founded capital Jaipur.' },
+      { year: '26.91° N', title: 'Earth-Axis Alignment', note: 'Vrihat Samrat Yantra’s 27m gnomon aligns parallel to Earth’s axis for 2-second time accuracy.' },
+      { year: '2010', title: 'UNESCO World Heritage', note: 'Recognized globally as the supreme expression of late-medieval observational astronomy in stone.' }
+    ],
+    gallery: [
+      '/assets/hq_jantar.jpg',
+      '/assets/ex_jantar_samrat.jpg',
+      '/assets/plate_jantar.jpg'
+    ],
+    preloadTextures: [
+      '/assets/hq_jantar.jpg',
+      '/assets/ex_jantar_samrat.jpg',
+      '/assets/plate_jantar.jpg'
+    ]
   }
 ];
 
