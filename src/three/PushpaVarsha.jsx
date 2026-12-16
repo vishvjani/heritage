@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { getGlowTexture } from './textures';
 
 const PETAL_COUNT = 120;
@@ -19,6 +19,8 @@ export function PushpaVarsha({
 }) {
   const meshRef = useRef();
   const burstEndRef = useRef(0);
+  const { size } = useThree();
+  const activeCount = size.width < 760 ? 64 : PETAL_COUNT;
 
   const petalGeo = useMemo(() => {
     const shape = new THREE.Shape();
@@ -84,7 +86,7 @@ export function PushpaVarsha({
     const t = state.clock.elapsedTime;
     const [ox, , oz] = origin;
 
-    for (let i = 0; i < PETAL_COUNT; i++) {
+    for (let i = 0; i < activeCount; i++) {
       const p = particles[i];
       p.y -= p.vy * dt;
       if (p.y < 0.08) {
@@ -117,6 +119,7 @@ export function PushpaVarsha({
     <instancedMesh
       ref={meshRef}
       args={[petalGeo, null, PETAL_COUNT]}
+      count={activeCount}
       visible={false}
       frustumCulled={false}
       userData={{ _is4DOverlay: true }}

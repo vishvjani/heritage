@@ -67,7 +67,7 @@ function SkyBackdrop({ progressRef }) {
   );
 }
 
-function AravalliNightDome({ progressRef }) {
+function AravalliNightDome({ progressRef, isCompact = false }) {
   const moonGlow = useMemo(() => getGlowTexture(), []);
   const groupRef = useRef();
 
@@ -78,7 +78,7 @@ function AravalliNightDome({ progressRef }) {
 
   return (
     <group ref={groupRef} visible={false}>
-      <Stars radius={165} depth={45} count={2000} factor={3.4} saturation={0.15} fade />
+      <Stars radius={165} depth={45} count={isCompact ? 750 : 2000} factor={3.4} saturation={0.15} fade />
       {/* Crescent / Full Moon Halo */}
       <sprite position={[-34, 38, -195]} scale={[26, 26, 1]}>
         <spriteMaterial
@@ -267,7 +267,7 @@ const PalaceJourneyScene = React.memo(function PalaceJourneyScene({
       <fogExp2 attach="fog" args={['#c97f5c', 0.0042]} />
 
       <SkyBackdrop progressRef={progressRef} />
-      <AravalliNightDome progressRef={progressRef} />
+      <AravalliNightDome progressRef={progressRef} isCompact={size.width < 760} />
 
       <hemisphereLight ref={ambientRef} args={['#ffe8cc', '#34181c', 0.95]} />
       <directionalLight
@@ -275,13 +275,13 @@ const PalaceJourneyScene = React.memo(function PalaceJourneyScene({
         position={[32, 34, 24]}
         intensity={2.2}
         color="#ffd09b"
-        castShadow
+        castShadow={size.width >= 760}
         shadow-mapSize={[512, 512]}
         shadow-bias={-0.0005}
       />
 
       <Sparkles
-        count={120}
+        count={size.width < 760 ? 42 : 120}
         scale={[34, 12, 130]}
         position={[0, 4.5, -55]}
         size={2.0}

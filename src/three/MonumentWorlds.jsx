@@ -146,7 +146,7 @@ function HawaWorld({ progressRef, dragRef, onGuardGreet, eraMode }) {
     <>
       <color attach="background" args={['#210c14']} />
       <fogExp2 attach="fog" args={['#291118', 0.0052]} />
-      <Stars radius={150} depth={40} count={1200} factor={2.6} fade />
+      <Stars radius={150} depth={40} count={size.width < 760 ? 500 : 1200} factor={2.6} fade />
       <hemisphereLight args={['#ffe8cc', '#33151a', 1.05]} />
       <directionalLight position={[18, 28, 14]} intensity={2.5} color="#ffd49e" />
 
@@ -419,7 +419,7 @@ function CityWorld({ progressRef, dragRef, onGuardGreet, eraMode }) {
     <>
       <color attach="background" args={['#1d0d13']} />
       <fogExp2 attach="fog" args={['#281219', 0.005]} />
-      <Stars radius={150} depth={40} count={1400} factor={2.6} fade />
+      <Stars radius={150} depth={40} count={size.width < 760 ? 550 : 1400} factor={2.6} fade />
       <hemisphereLight args={['#ffecd2', '#3d1922', 1.05]} />
       <directionalLight position={[22, 32, 18]} intensity={2.45} color="#ffdcb0" />
 
@@ -563,7 +563,7 @@ function JalWorld({ progressRef, dragRef, onGuardGreet, eraMode }) {
     <>
       <color attach="background" args={['#221324']} />
       <fogExp2 attach="fog" args={['#2e1828', 0.0044]} />
-      <Stars radius={160} depth={40} count={1400} factor={2.8} fade />
+      <Stars radius={160} depth={40} count={size.width < 760 ? 550 : 1400} factor={2.8} fade />
       <hemisphereLight args={['#ffd9b0', '#2a182d', 1.05]} />
       <directionalLight position={[-25, 18, -30]} intensity={2.5} color="#ffc285" />
 
@@ -711,13 +711,13 @@ function JantarWorld({ progressRef, dragRef, onGuardGreet, eraMode, solarTime, u
     <>
       <color attach="background" args={['#1d1122']} />
       <fogExp2 attach="fog" args={['#261529', 0.0044]} />
-      <Stars radius={165} depth={40} count={1800} factor={2.8} fade />
+      <Stars radius={165} depth={40} count={size.width < 760 ? 650 : 1800} factor={2.8} fade />
       <hemisphereLight args={['#ffe8c8', '#2a1626', 1.0]} />
       <directionalLight
         position={liveSolar.sunPos}
         intensity={liveSolar.isDaylight ? 2.65 : 0.7}
         color={liveSolar.isDaylight ? '#ffd89e' : '#8aaeff'}
-        castShadow
+        castShadow={size.width >= 760}
         shadow-mapSize={[512, 512]}
         shadow-bias={-0.0005}
       />

@@ -51,7 +51,17 @@ export default function App() {
   const [playTriggerCount, setPlayTriggerCount] = useState(0);
   const [audioStatus, setAudioStatus] = useState({ playing: false, track: null });
   const audioApiRef = useRef(null);
-  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 760;
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 760
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 760px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Initialize Lenis smooth scroll & sync with 3D progress
   useEffect(() => {
@@ -136,19 +146,29 @@ export default function App() {
   };
 
   const handlePointerDown = (e) => {
-    if (e.target.closest('nav, button, a, input, .spatial-dock, .hotspot-pin, .hotspot-drawer, .mobile-drawer')) return;
+    if (e.target.closest('nav, button, a, input, .spatial-dock, .hotspot-pin, .hotspot-drawer, .mobile-drawer, .swagat-drawer')) return;
     dragOffsetRef.current.down = true;
     dragOffsetRef.current.lx = e.clientX;
     dragOffsetRef.current.ly = e.clientY;
+    dragOffsetRef.current.isTouch = e.pointerType === 'touch';
   };
 
   const handlePointerMove = (e) => {
     const d = dragOffsetRef.current;
-    d.mx = e.clientX / window.innerWidth - 0.5;
-    d.my = e.clientY / window.innerHeight - 0.5;
+    if (e.pointerType !== 'touch') {
+      d.mx = e.clientX / window.innerWidth - 0.5;
+      d.my = e.clientY / window.innerHeight - 0.5;
+    }
     if (d.down) {
-      d.yaw -= (e.clientX - d.lx) * 0.005;
-      d.pitch = Math.max(-0.45, Math.min(0.45, d.pitch + (e.clientY - d.ly) * 0.004));
+      const dx = e.clientX - d.lx;
+      const dy = e.clientY - d.ly;
+      // On touch screens, only rotate camera horizontally so vertical swipe scrolls natively without jitter
+      if (!d.isTouch || Math.abs(dx) > Math.abs(dy)) {
+        d.yaw -= dx * 0.005;
+      }
+      if (!d.isTouch) {
+        d.pitch = Math.max(-0.45, Math.min(0.45, d.pitch + dy * 0.004));
+      }
       d.lx = e.clientX;
       d.ly = e.clientY;
     }

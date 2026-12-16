@@ -39,7 +39,7 @@ export default function Spatial4DSystem({
   petalBurstTrigger = 0,
   onTelemetry
 }) {
-  const { scene, camera } = useThree();
+  const { scene, camera, size } = useThree();
   const scanMatRef = useRef();
   const scanPlaneRef = useRef();
   const lidarPointsRef = useRef();
@@ -129,7 +129,8 @@ export default function Spatial4DSystem({
         // Sample actual architectural mesh vertices into world-space elevation point cloud
         const posAttr = obj.geometry.attributes?.position;
         if (posAttr && posAttr.count > 0) {
-          const stride = Math.max(1, Math.floor(posAttr.count / 120));
+          const maxSamples = size.width < 760 ? 55 : 120;
+          const stride = Math.max(1, Math.floor(posAttr.count / maxSamples));
           for (let i = 0; i < posAttr.count; i += stride) {
             _vPos.fromBufferAttribute(posAttr, i).applyMatrix4(obj.matrixWorld);
             sampledPositions.push(_vPos.x, _vPos.y, _vPos.z);

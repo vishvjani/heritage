@@ -26,6 +26,13 @@ body {
   font-weight: 300;
   line-height: 1.6;
   overflow-x: clip;
+  max-width: 100%;
+}
+
+.app-shell,
+.after-section {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 button {
@@ -1186,6 +1193,8 @@ button {
   z-index: 2;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-scroll:focus {
@@ -1626,6 +1635,19 @@ button {
 }
 
 @media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    padding: 7px;
+  }
+
+  .audio-title-text {
+    display: none;
+  }
+
   .monument-grid,
   .city-facts,
   .explore-inner {
@@ -1909,7 +1931,7 @@ button {
     bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     padding: 4px 6px;
     gap: 3px 5px;
-    max-width: calc(100vw - 14px);
+    max-width: calc(100% - 16px);
   }
 
   .dock-pill {
@@ -2487,13 +2509,106 @@ button {
   }
 }
 
-@media (max-height: 580px) {
-  .scroll-cue {
+@media (max-width: 400px) {
+  .top-nav {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 10px;
+    gap: 6px;
+  }
+
+  .brand-mark {
+    font-size: 13.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .rajasthan-audio-bar {
+    gap: 2px;
+    padding: 2px 3px;
+  }
+
+  .audio-play-btn,
+  .swagat-pill-btn {
+    padding: 4px 6px;
+  }
+
+  .audio-icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .swagat-track-btn {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .modal-topbar .glass-btn span {
     display: none;
   }
 
+  .modal-topbar .glass-btn {
+    padding: 7px 9px;
+  }
+}
+
+@media (max-height: 540px) {
+  .top-nav {
+    padding: 6px 14px;
+  }
+
+  .scroll-cue,
+  .modal-hint,
+  .hero-quote {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .sipahi-welcome,
+  .guard-toast {
+    top: 58px;
+    padding: 5px 10px;
+    max-width: min(360px, 82vw);
+  }
+
+  .sipahi-hindi {
+    font-size: 12px !important;
+  }
+
+  .sipahi-eng {
+    font-size: 10.5px !important;
+  }
+
+  .stage-hud,
+  .modal-caption {
+    bottom: 84px;
+  }
+
+  .spatial-dock {
+    bottom: 8px;
+    padding: 4px 8px;
+    gap: 4px 6px;
+  }
+
+  .dock-pill {
+    padding: 3px 6px;
+    font-size: 7.5px;
+  }
+
   .caption-card {
-    max-height: 42dvh;
+    padding: 8px 12px;
+    max-height: 28dvh;
     overflow-y: auto;
+  }
+
+  .caption-card h2,
+  .caption-card h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+
+  .caption-card p {
+    font-size: 12px;
+    line-height: 1.35;
   }
 }

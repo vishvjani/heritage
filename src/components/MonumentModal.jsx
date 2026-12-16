@@ -48,7 +48,17 @@ export default function MonumentModal({
   const [utsavMood, setUtsavMood] = useState('auto');
   const [eraMode, setEraMode] = useState('royal');
   const [depthZ, setDepthZ] = useState(0);
-  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 760;
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 760
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 760px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Dedicated Lenis smooth-scroll instance for zero-lag inertia inside the 3D monument
   useEffect(() => {
@@ -178,15 +188,24 @@ export default function MonumentModal({
     dragRef.current.down = true;
     dragRef.current.lx = e.clientX;
     dragRef.current.ly = e.clientY;
+    dragRef.current.isTouch = e.pointerType === 'touch';
   };
 
   const handlePointerMove = (e) => {
     const d = dragRef.current;
-    d.mx = e.clientX / window.innerWidth - 0.5;
-    d.my = e.clientY / window.innerHeight - 0.5;
+    if (e.pointerType !== 'touch') {
+      d.mx = e.clientX / window.innerWidth - 0.5;
+      d.my = e.clientY / window.innerHeight - 0.5;
+    }
     if (d.down) {
-      d.yaw -= (e.clientX - d.lx) * 0.005;
-      d.pitch = Math.max(-0.45, Math.min(0.45, d.pitch + (e.clientY - d.ly) * 0.004));
+      const dx = e.clientX - d.lx;
+      const dy = e.clientY - d.ly;
+      if (!d.isTouch || Math.abs(dx) > Math.abs(dy)) {
+        d.yaw -= dx * 0.005;
+      }
+      if (!d.isTouch) {
+        d.pitch = Math.max(-0.45, Math.min(0.45, d.pitch + dy * 0.004));
+      }
       d.lx = e.clientX;
       d.ly = e.clientY;
     }
